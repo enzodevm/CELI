@@ -57,40 +57,35 @@ class CeliEngine:
 
     def exportar_interpretador(self, caminho_arquivo="interpretador_celi.py"):
         with open(caminho_arquivo, "w", encoding="utf-8") as f:
-            f.write("""
-# Interpretador gerado automaticamente pela CELI
-import sys
-
-def interpretar(codigo):
-    regras = """ + repr(self.regras) + """
-    def interpretar_linha(linha):
-        linha = linha.strip()
-        if not linha:
-            return ""
-        for comando, (args, template) in regras.items():
-            if linha.startswith(comando):
-                resto = linha[len(comando):].strip()
-                if resto.startswith("(") and resto.endswith(")"):
-                    arg_vals = [a.strip() for a in resto[1:-1].split(",")]
-                else:
-                    arg_vals = [a.strip() for a in resto.split(",")]
-                d = dict(zip(args, arg_vals))
-                codigo_python = template
-                for k, v in d.items():
-                    codigo_python = codigo_python.replace(k, v)
-                return codigo_python
-        return linha
-
-    codigo_python = "\n".join(interpretar_linha(l) for l in codigo.strip().split("\n"))
-    exec(codigo_python, globals())
-
-if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Uso: python interpretador.py arquivo")
-        sys.exit(1)
-    with open(sys.argv[1], 'r', encoding='utf-8') as f:
-        interpretar(f.read())
-""")
+            f.write("# Interpretador gerado automaticamente pela CELI\n")
+            f.write("import sys\n\n")
+            f.write("def interpretar(codigo):\n")
+            f.write(f"    regras = {repr(self.regras)}\n")
+            f.write("    def interpretar_linha(linha):\n")
+            f.write("        linha = linha.strip()\n")
+            f.write("        if not linha:\n")
+            f.write("            return \"\"\n")
+            f.write("        for comando, (args, template) in regras.items():\n")
+            f.write("            if linha.startswith(comando):\n")
+            f.write("                resto = linha[len(comando):].strip()\n")
+            f.write("                if resto.startswith(\"(\") and resto.endswith(\")\"):\n")
+            f.write("                    arg_vals = [a.strip() for a in resto[1:-1].split(\",\")]\n")
+            f.write("                else:\n")
+            f.write("                    arg_vals = [a.strip() for a in resto.split(\",\")]\n")
+            f.write("                d = dict(zip(args, arg_vals))\n")
+            f.write("                codigo_python = template\n")
+            f.write("                for k, v in d.items():\n")
+            f.write("                    codigo_python = codigo_python.replace(k, v)\n")
+            f.write("                return codigo_python\n")
+            f.write("        return linha\n\n")
+            f.write("    codigo_python = \"\\n\".join(interpretar_linha(l) for l in codigo.strip().split(\"\\n\"))\n")
+            f.write("    exec(codigo_python, globals())\n\n")
+            f.write("if __name__ == \"__main__\":\n")
+            f.write("    if len(sys.argv) < 2:\n")
+            f.write("        print(\"Uso: python interpretador.py arquivo\")\n")
+            f.write("        sys.exit(1)\n")
+            f.write("    with open(sys.argv[1], 'r', encoding='utf-8') as f:\n")
+            f.write("        interpretar(f.read())\n")
         print(f"Interpretador exportado como {caminho_arquivo}")
 
 if __name__ == "__main__":
